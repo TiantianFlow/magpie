@@ -1213,7 +1213,7 @@ body.panel .row.pref.flash { border-radius: 10px; }
 .qt-id .ic { width: 15px; height: 15px; flex: none; }
 .qt-id b { font-weight: calc(600 + var(--ui-shift, 0)); white-space: nowrap; }
 .qt .plan { display: block; margin: 2px 0 0 21px; font-size: 10.5px; color: var(--muted); text-transform: capitalize; white-space: nowrap; }
-.qt .qt-acct { min-width: 120px; max-width: 220px; color: var(--fg-2); }
+.qt .qt-acct { width: 220px; min-width: 120px; max-width: 220px; color: var(--fg-2); }
 .qt .subscription-account { margin: 0; font-size: 12px; }
 .qt .qt-acct .quota-of, .qt .qt-acct .quota-seat { color: var(--muted); }
 /* the name over its account, seat and shared keys, a line each with the
@@ -1222,6 +1222,9 @@ body.panel .row.pref.flash { border-radius: 10px; }
 .qt .qt-acct .subscription-account { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 4px; row-gap: 1px; }
 .qt .qt-acct .subscription-account > * { grid-column: 1; }
 .qt .qt-acct .subscription-account > .acct-eye { grid-column: 2; grid-row: 1; }
+/* the 220px cap is real: a long name, address or seat wraps in the cell
+   instead of widening it and being cut (a synthetic 1060px report) */
+.qt .qt-acct .subscription-account > :is(.user, .quota-of, .quota-seat) { white-space: normal; overflow-wrap: anywhere; }
 .qt-win { display: grid; gap: 4px; }
 .qt-win + .qt-win { margin-top: 8px; }
 .qt-fig { font-weight: calc(600 + var(--ui-shift, 0)); font-variant-numeric: tabular-nums; white-space: nowrap; }
