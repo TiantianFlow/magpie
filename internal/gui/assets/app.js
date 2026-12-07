@@ -14437,9 +14437,12 @@ function accountNameButton(p, user) {
 // an arrow up out of a tray: what leaves magpie, CLI_UP the other way
 const EXPORT_GLYPH = "M8 10.5v-8M4.5 6 8 2.5 11.5 6M3.5 13.5h9";
 function addRow(say, go, glyph = PLUS) {
-  const b = el("button", "acc add"), ic = el("span", "dot");
+  // a span.acc-line, not the <button> itself, holds the icon and label
+  // (a div would be invalid in a button; the owner, 12-06)
+  const b = el("button", "acc add"), line = el("span", "acc-line"), ic = el("span", "dot");
   ic.append(svg(glyph, 10, 1.8));
-  b.append(ic, el("span", "n", say));
+  line.append(ic, el("span", "n", say));
+  b.append(line);
   b.onclick = go;
   return b;
 }
@@ -15354,11 +15357,12 @@ function keyFoldRows(p, fold) {
   if (!fold.open) {
     const more = el("button", "acc keys-more");
     more.dataset.provider = p.id;
-    const ic = el("span", "dot");
+    const line = el("span", "acc-line"), ic = el("span", "dot");
     ic.append(svg(CHEV, 10, 1.8));
     const on = all.filter((k) => k.on).length, dead = all.filter(keyDead).length;
-    more.append(ic, el("span", "n", t("All {n} keys", { n: all.length })),
+    line.append(ic, el("span", "n", t("All {n} keys", { n: all.length })),
       el("span", "plan", [t("{n} in use", { n: on }), dead ? t("{n} failing", { n: dead }) : ""].filter(Boolean).join(" · ")));
+    more.append(line);
     more.onclick = () => { keysOpen[p.id] = { q: "" }; renderProviders(); focusKeyFilter(p.id); };
     return { before: [], after: [more] };
   }
